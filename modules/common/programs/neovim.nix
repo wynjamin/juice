@@ -278,7 +278,7 @@
           markdown.enable = true;
 
           python = {
-            lsp.servers = ["pyright"];
+            lsp.servers = ["ty"];
             enable = true;
           };
 
