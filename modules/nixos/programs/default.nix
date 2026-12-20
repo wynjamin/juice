@@ -1,4 +1,8 @@
-_: {
+{
+  inputs,
+  system,
+  ...
+}: {
   imports = [
     ./hyprland.nix
     ./foot.nix
@@ -9,4 +13,7 @@ _: {
   };
 
   programs.firefox.enable = true;
+  hj.packages = [
+    inputs.discord-phoenix.packages.${system}.default
+  ];
 }

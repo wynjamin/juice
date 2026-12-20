@@ -1,6 +1,7 @@
 {
   lib,
   nvf,
+  pkgs,
   ...
 }: {
   imports = [nvf];
@@ -107,10 +108,14 @@
         undoFile.enable = true;
         enableLuaLoader = true;
 
-        clipboard = {
-          enable = true;
-          registers = "unnamedplus";
-        };
+        clipboard =
+          {
+            enable = true;
+            registers = "unnamedplus";
+          }
+          // lib.optionalAttrs (!pkgs.stdenv.hostPlatform.isDarwin) {
+            providers.wl-copy.enable = true;
+          };
 
         lsp = {
           enable = true;
@@ -219,10 +224,7 @@
         ui = {
           colorizer.enable = true;
           borders.enable = true;
-          ui2 = {
-            enable = true;
-            setupOpts.msg.msg.timeout = 4500;
-          };
+          ui2.enable = true;
         };
 
         git = {

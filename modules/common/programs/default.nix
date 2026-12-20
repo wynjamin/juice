@@ -1,5 +1,4 @@
 {
-  pkgs,
   inputs,
   system,
   ...
@@ -12,8 +11,7 @@
 
   nixpkgs.config.allowUnfree = true;
 
-  hj.packages = with pkgs; [
-    vesktop
+  hj.packages = [
     inputs.mkshell.packages.${system}.default
     # inputs.extendify.packages.${system}.default
   ];
