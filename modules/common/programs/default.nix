@@ -11,8 +11,7 @@
 
   nixpkgs.config.allowUnfree = true;
 
-  hj.packages = [
-    inputs.mkshell.packages.${system}.default
-    # inputs.extendify.packages.${system}.default
+  hj.packages = with inputs; [
+    mkshell.packages.${system}.default
   ];
 }

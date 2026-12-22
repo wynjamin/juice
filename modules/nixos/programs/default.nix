@@ -13,7 +13,13 @@
   };
 
   programs.firefox.enable = true;
-  hj.packages = [
-    inputs.discord-phoenix.packages.${system}.default
-  ];
+
+  hj.packages = with inputs;
+    [
+      discord-phoenix.packages.${system}.default
+      extendify.packages.${system}.default
+    ]
+    ++ (with pkgs; [
+      prismlauncher
+    ]);
 }
