@@ -1,6 +1,7 @@
 {
   inputs,
   system,
+  pkgs,
   ...
 }: {
   imports = [
@@ -14,11 +15,11 @@
 
   programs.firefox.enable = true;
 
-  hj.packages = with inputs;
-    [
+  hj.packages =
+    (with inputs; [
       discord-phoenix.packages.${system}.default
       extendify.packages.${system}.default
-    ]
+    ])
     ++ (with pkgs; [
       prismlauncher
     ]);
